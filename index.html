@@ -90,11 +90,12 @@
   .hero-head h1{font-size:clamp(2.1rem,5vw,3.6rem);margin:16px 0 20px;}
   .hero-head p{color:var(--muted);font-size:1.12rem;max-width:58ch;margin:0 0 10px;}
 
-  .slides{position:relative;height:min(64vh,560px);min-height:440px;margin-top:40px;overflow:hidden;border-radius:4px;isolation:isolate;}
-  .slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;display:flex;align-items:flex-end;}
+  /* DÜZENLEME: Bannerların tam ekran olması ve dışarı taşması için güncellendi */
+  .slides{position:relative;height:100vh;height:100dvh;width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);margin-top:40px;overflow:hidden;touch-action:pan-y;isolation:isolate;}
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;display:flex;align-items:flex-end;height:100%;}
   .slide.active{opacity:1;}
-  .slide-art{position:absolute;inset:0;}
-  .slide-content{position:relative;z-index:2;width:100%;padding-block:34px 32px;}
+  .slide-art{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  .slide-content{position:relative;z-index:2;width:100%;padding-block:34px 32px;padding-bottom:max(34px, env(safe-area-inset-bottom,0px));}
   .slide-content .inner{max-width:600px;padding-left:max(26px, env(safe-area-inset-left,0px));padding-right:max(26px, env(safe-area-inset-right,0px));}
   .slide-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:1.5rem;font-weight:800;margin-bottom:6px;}
   .slide-sub{display:block;font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;opacity:.85;margin-bottom:12px;}
@@ -520,6 +521,69 @@
     resetTimer();
     document.getElementById('slides').addEventListener('mouseenter', ()=>clearInterval(timer));
     document.getElementById('slides').addEventListener('mouseleave', resetTimer);
+
+    // --- YENİ EKLENEN KAYDIRMA (SWIPE/DRAG) ÖZELLİĞİ ---
+    var startX = 0;
+    var endX = 0;
+    var isDragging = false;
+    var slidesContainer = document.getElementById('slides');
+
+    // Dokunmatik (Mobil)
+    slidesContainer.addEventListener('touchstart', function(e) {
+      startX = e.touches[0].clientX;
+      isDragging = true;
+      clearInterval(timer);
+    }, { passive: true });
+
+    slidesContainer.addEventListener('touchmove', function(e) {
+      if (!isDragging) return;
+      endX = e.touches[0].clientX;
+    }, { passive: true });
+
+    slidesContainer.addEventListener('touchend', function() {
+      if (!isDragging) return;
+      isDragging = false;
+      var diff = startX - endX;
+      if (diff > 50) {
+        goTo(current + 1);
+      } else if (diff < -50) {
+        goTo(current - 1);
+      }
+      resetTimer();
+    });
+
+    // Fare (Masaüstü)
+    slidesContainer.addEventListener('mousedown', function(e) {
+      startX = e.clientX;
+      isDragging = true;
+      clearInterval(timer);
+    });
+
+    slidesContainer.addEventListener('mousemove', function(e) {
+      if (!isDragging) return;
+      endX = e.clientX;
+    });
+
+    slidesContainer.addEventListener('mouseup', function() {
+      if (!isDragging) return;
+      isDragging = false;
+      var diff = startX - endX;
+      if (diff > 50) {
+        goTo(current + 1);
+      } else if (diff < -50) {
+        goTo(current - 1);
+      }
+      resetTimer();
+    });
+
+    slidesContainer.addEventListener('mouseleave', function() {
+      if (isDragging) {
+        isDragging = false;
+        resetTimer();
+      }
+    });
+    // ---------------------------------------------------
+
   })();
 </script>
 
