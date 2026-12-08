@@ -68,7 +68,7 @@
   .btn-teal{background:var(--teal);color:var(--teal-ink);}
   .btn-line{border-color:var(--fg);color:var(--fg);background:transparent;}
 
-  .motif-strip{height:13px;background:repeating-linear-gradient(135deg, var(--teal) 0 14px, var(--mustard) 14px 28px, var(--terracotta) 28px 42px);}
+  /* .motif-strip CSS'i kaldırıldı */
 
   header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
   body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:41;background:var(--bg);}
@@ -90,12 +90,18 @@
   .hero-head h1{font-size:clamp(2.1rem,5vw,3.6rem);margin:16px 0 20px;}
   .hero-head p{color:var(--muted);font-size:1.12rem;max-width:58ch;margin:0 0 10px;}
 
-  /* DÜZENLEME: Bannerların tam ekran olması ve dışarı taşması için güncellendi */
+  /* Bannerların tam ekran olması ve dışarı taşması için güncellendi */
   .slides{position:relative;height:100vh;height:100dvh;width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);margin-top:40px;overflow:hidden;touch-action:pan-y;isolation:isolate;}
-  .slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;display:flex;align-items:flex-end;height:100%;}
+  
+  /* DİKKAT: align-items: flex-start; yapılarak yazılar yukarıya çekildi */
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;display:flex;align-items:flex-start;height:100%;}
+  
   .slide.active{opacity:1;}
   .slide-art{position:absolute;inset:0;width:100%;height:100%;display:block;}
-  .slide-content{position:relative;z-index:2;width:100%;padding-block:34px 32px;padding-bottom:max(34px, env(safe-area-inset-bottom,0px));}
+  
+  /* Yazıların üstte rahat durması için padding-top eklendi */
+  .slide-content{position:relative;z-index:2;width:100%;padding-top:max(12vh, 80px);padding-bottom:max(34px, env(safe-area-inset-bottom,0px));}
+  
   .slide-content .inner{max-width:600px;padding-left:max(26px, env(safe-area-inset-left,0px));padding-right:max(26px, env(safe-area-inset-right,0px));}
   .slide-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:1.5rem;font-weight:800;margin-bottom:6px;}
   .slide-sub{display:block;font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;opacity:.85;margin-bottom:12px;}
@@ -338,7 +344,7 @@
   </div>
 </section>
 
-<div class="motif-strip"></div>
+<!-- motif-strip kaldırıldı -->
 
 <section class="sec" id="hikaye">
   <div class="wrap intro-grid">
@@ -451,7 +457,7 @@
   </div>
 </section>
 
-<div class="motif-strip"></div>
+<!-- motif-strip kaldırıldı -->
 
 <footer>
   <div class="wrap">
@@ -522,7 +528,7 @@
     document.getElementById('slides').addEventListener('mouseenter', ()=>clearInterval(timer));
     document.getElementById('slides').addEventListener('mouseleave', resetTimer);
 
-    // --- YENİ EKLENEN KAYDIRMA (SWIPE/DRAG) ÖZELLİĞİ ---
+    // --- KAYDIRMA (SWIPE/DRAG) ÖZELLİĞİ ---
     var startX = 0;
     var endX = 0;
     var isDragging = false;
