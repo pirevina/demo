@@ -304,66 +304,87 @@
     footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
     .fine{border-top:1px solid rgba(244,239,218,.2);margin-top:32px;padding-top:16px;font-size:.78rem;opacity:.6;}
 
-    /* ================= ODAK & DENEME SAYACI (ATELIER INSTRUMENT) ================= */
+    /* ================= ODAK & DENEME SAYACI (MODERN MONOCHROME INSTRUMENT) ================= */
     .timer-fab{position:fixed;right:max(18px, env(safe-area-inset-right,0px));bottom:max(18px, env(safe-area-inset-bottom,0px));z-index:45;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:var(--fg);color:#FFFDF6;border:1px solid rgba(224,164,51,.4);font-family:var(--font-display);font-size:.86rem;font-weight:700;cursor:pointer;box-shadow:0 10px 28px rgba(39,28,20,.24);transition:transform .18s ease,background .18s ease;}
     .timer-fab:hover{transform:translateY(-2px);background:var(--terracotta);border-color:var(--terracotta);}
     .timer-fab svg{flex-shrink:0;opacity:.92;}
 
-    /* Modern Tactile Timer Setup Modal */
-    .tm-overlay{position:fixed;inset:0;z-index:115;background:rgba(22,16,12,.84);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:16px;}
+    /* Setup Overlay — Single-Screen Fit on All Devices */
+    .tm-overlay{position:fixed;inset:0;z-index:115;background:rgba(10,10,10,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:16px;}
     .tm-overlay.open{display:flex;}
-    .tm-card{width:min(520px,100%);max-height:92svh;overflow-y:auto;background:var(--bg-raised);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:0;box-shadow:0 28px 70px rgba(0,0,0,.45);overflow:hidden;}
-    .tm-dial-band{background:#19140F;color:#F4EFDA;padding:22px 24px 20px;border-bottom:3px solid var(--mustard);}
-    .tm-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;}
-    .tm-head-label{font-family:var(--font-display);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mustard);font-weight:700;}
-    .tm-x{background:rgba(244,239,218,.1);border:1px solid rgba(244,239,218,.24);color:#FFFDF6;width:32px;height:32px;border-radius:999px;font-size:1.1rem;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;}
-    .tm-x:hover{background:var(--terracotta);border-color:var(--terracotta);}
-    .tm-modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:rgba(244,239,218,.08);border-radius:4px;margin-bottom:18px;}
-    .tm-mode-btn{border:none;background:transparent;color:rgba(244,239,218,.68);padding:8px 10px;border-radius:3px;font-family:var(--font-display);font-weight:700;font-size:.84rem;cursor:pointer;transition:background .15s ease,color .15s ease;}
-    .tm-mode-btn.active{background:var(--mustard);color:#1E1812;}
-    .tm-preview-clock{text-align:center;margin:4px 0 12px;}
-    .tm-preview-digits{font-family:var(--font-display);font-size:clamp(2.8rem,9vw,3.9rem);font-weight:800;line-height:1;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;color:#FFFDF6;}
-    .tm-finish-eta{font-size:.8rem;color:rgba(244,239,218,.68);margin-top:6px;letter-spacing:.02em;}
-    .tm-finish-eta strong{color:var(--mustard);}
-    .tm-slider-wrap{margin:14px 0 12px;}
-    .tm-slider{width:100%;accent-color:var(--mustard);cursor:pointer;height:5px;}
-    .tm-steppers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;}
-    .tm-step{background:rgba(244,239,218,.07);border:1px solid rgba(244,239,218,.14);border-radius:4px;padding:7px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;}
-    .tm-step label{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(244,239,218,.58);font-weight:700;}
-    .tm-step-ctrl{display:flex;align-items:center;gap:6px;width:100%;justify-content:space-between;}
-    .tm-step-btn{width:26px;height:26px;border-radius:3px;border:1px solid rgba(244,239,218,.22);background:transparent;color:#FFFDF6;font-size:1rem;line-height:1;cursor:pointer;flex-shrink:0;}
-    .tm-step-btn:hover{background:rgba(244,239,218,.16);}
-    .tm-step input{width:38px;background:transparent;border:none;color:#FFFDF6;font-family:var(--font-display);font-weight:700;font-size:16px;text-align:center;outline:none;}
+    .tm-card{width:min(430px,100%);max-width:100%;height:min(680px,94svh);background:#0E0E0E;color:#F5F5F5;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:22px 24px 24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 80px rgba(0,0,0,.65);overflow:hidden;}
+    .tm-card > *, .tm-stage > *{min-width:0;max-width:100%;}
+    @media (max-width:540px){
+      .tm-overlay{padding:0;}
+      .tm-card{width:100vw;max-width:100vw;height:100svh;border-radius:0;border:none;padding:max(18px, env(safe-area-inset-top,0px)) 18px max(22px, env(safe-area-inset-bottom,0px));}
+    }
 
-    .tm-body{padding:20px 24px 24px;}
-    .tm-presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
-    .tm-pre{border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:6px 11px;border-radius:3px;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .15s ease;}
-    .tm-pre.active, .tm-pre:hover{background:var(--teal);color:var(--teal-ink);border-color:var(--teal);}
-    .tm-goal{width:100%;padding:11px 13px;font-size:15px;font-family:var(--font-body);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:3px;margin-bottom:14px;outline:none;}
-    .tm-goal:focus{border-color:var(--fg);}
-    .tm-opts{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px;font-size:.82rem;color:var(--muted);}
-    .tm-sound-toggle{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--fg);font-size:.8rem;font-weight:600;cursor:pointer;}
-    .tm-sound-toggle.on{border-color:var(--teal);background:var(--teal);color:var(--teal-ink);}
+    .tm-topbar{display:grid;grid-template-columns:36px 1fr 36px;align-items:center;flex-shrink:0;}
+    .tm-icon-btn{width:36px;height:36px;border-radius:999px;border:none;background:transparent;color:rgba(255,255,255,.82);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s ease,color .15s ease;}
+    .tm-icon-btn:hover{background:rgba(255,255,255,.1);color:#fff;}
+    .tm-top-title{text-align:center;font-family:var(--font-display);font-size:.76rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.88);}
 
-    /* Fullscreen Focus Stage (Calm Dark Atelier — No AI Dots) */
-    .tm-stage{position:fixed;inset:0;z-index:130;background:#19140F;color:#F4EFDA;display:none;flex-direction:column;justify-content:space-between;padding:max(20px, env(safe-area-inset-top,0px)) max(22px, env(safe-area-inset-right,0px)) max(26px, env(safe-area-inset-bottom,0px)) max(22px, env(safe-area-inset-left,0px));user-select:none;-webkit-user-select:none;}
+    .tm-modes{display:flex;justify-content:center;gap:24px;border-bottom:1px solid rgba(255,255,255,.1);flex-shrink:0;margin-top:6px;}
+    .tm-mode-btn{background:transparent;border:none;color:rgba(255,255,255,.45);padding:8px 4px 10px;font-family:var(--font-display);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;position:relative;transition:color .18s ease;}
+    .tm-mode-btn.active{color:#fff;}
+    .tm-mode-btn.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:#fff;}
+
+    /* Drum Wheel Picker */
+    .tm-picker-wrap{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;}
+    .tm-wheel-headers{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.12);font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.5);}
+    .tm-wheels{position:relative;display:grid;grid-template-columns:repeat(3,1fr);height:210px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.22) 22%,#000 40%,#000 60%,rgba(0,0,0,.22) 78%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.22) 22%,#000 40%,#000 60%,rgba(0,0,0,.22) 78%,transparent 100%);}
+    .tm-wheel{height:210px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-ms-overflow-style:none;padding-block:84px;}
+    .tm-wheel::-webkit-scrollbar{display:none;}
+    .tm-wheel-item{height:42px;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;font-family:var(--font-display);font-size:1.45rem;font-weight:600;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.35);cursor:pointer;transition:color .15s ease,transform .15s ease;}
+    .tm-wheel-item.active{color:#fff;font-weight:700;transform:scale(1.06);}
+
+    .tm-sw-info{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:210px;padding:0 16px;}
+    .tm-sw-info strong{font-family:var(--font-display);font-size:2.4rem;font-weight:700;letter-spacing:-0.02em;color:#fff;margin-bottom:8px;}
+    .tm-sw-info span{font-size:.86rem;color:rgba(255,255,255,.55);max-width:30ch;}
+
+    /* Compact Single-Row Presets */
+    .tm-presets{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 6px;flex-shrink:0;}
+    .tm-presets::-webkit-scrollbar{display:none;}
+    .tm-pre{border:1px solid rgba(255,255,255,.16);background:transparent;color:rgba(255,255,255,.65);padding:5px 11px;border-radius:999px;font-size:.74rem;font-weight:600;white-space:nowrap;cursor:pointer;flex-shrink:0;transition:all .15s ease;}
+    .tm-pre.active, .tm-pre:hover{border-color:#fff;color:#0E0E0E;background:#fff;}
+
+    .tm-meta-row{display:flex;flex-direction:column;align-items:center;gap:10px;flex-shrink:0;}
+    .tm-goal{width:100%;padding:8px 4px;font-size:14px;font-family:var(--font-body);background:transparent;color:#fff;border:none;border-bottom:1px solid rgba(255,255,255,.16);text-align:center;outline:none;transition:border-color .15s ease;}
+    .tm-goal::placeholder{color:rgba(255,255,255,.36);}
+    .tm-goal:focus{border-bottom-color:rgba(255,255,255,.7);}
+    .tm-alarm-btn{display:inline-flex;align-items:center;gap:7px;background:transparent;border:none;color:rgba(255,255,255,.62);font-size:.82rem;font-weight:600;padding:4px 10px;cursor:pointer;transition:color .15s ease;}
+    .tm-alarm-btn.on{color:#fff;}
+
+    .tm-outline-btn{width:100%;padding:14px 24px;border-radius:999px;border:1.5px solid rgba(255,255,255,.85);background:transparent;color:#fff;font-family:var(--font-display);font-size:.86rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background .18s ease,color .18s ease,transform .15s ease;flex-shrink:0;}
+    .tm-outline-btn:hover{background:#fff;color:#0E0E0E;}
+    .tm-outline-btn:active{transform:scale(.99);}
+
+    /* Fullscreen Focus Stage (Reference Right Screen) */
+    .tm-stage{position:fixed;inset:0;width:100vw;max-width:100vw;z-index:130;background:#0E0E0E;color:#F5F5F5;display:none;flex-direction:column;justify-content:space-between;padding:max(18px, env(safe-area-inset-top,0px)) clamp(18px,4vw,36px) max(26px, env(safe-area-inset-bottom,0px));user-select:none;-webkit-user-select:none;overflow:hidden;}
     .tm-stage.open{display:flex;}
-    .tm-stage-top{display:flex;align-items:center;justify-content:space-between;gap:12px;}
-    .tm-stage-brand{font-family:var(--font-display);font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mustard);font-weight:700;}
-    .tm-wake{font-size:.76rem;color:rgba(244,239,218,.62);letter-spacing:.03em;}
-    .tm-stage-center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;flex:1;padding:12px 0;}
-    .tm-stage-goal{font-size:clamp(.95rem,2vw,1.15rem);color:var(--mustard);font-weight:600;margin-bottom:10px;min-height:1.4em;}
-    .tm-digits{font-family:var(--font-display);font-size:clamp(4rem,16vw,10.5rem);font-weight:800;line-height:1;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;color:#FFFDF6;margin:6px 0 18px;}
-    .tm-prog-track{width:min(460px,86vw);height:3px;background:rgba(244,239,218,.14);border-radius:999px;overflow:hidden;margin-bottom:18px;}
-    .tm-prog-bar{height:100%;width:0%;background:var(--mustard);transition:width .4s linear;}
-    .tm-whisper{font-size:.94rem;color:rgba(244,239,218,.68);max-width:44ch;margin:0;}
-    .tm-laps{margin-top:16px;max-height:110px;overflow-y:auto;width:min(360px,86vw);font-size:.82rem;color:rgba(244,239,218,.78);}
-    .tm-lap-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(244,239,218,.12);}
-    .tm-stage-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;}
-    .tm-ctrl{padding:12px 22px;border-radius:999px;border:1px solid rgba(244,239,218,.28);background:rgba(244,239,218,.08);color:#FFFDF6;font-family:var(--font-display);font-size:.9rem;font-weight:700;cursor:pointer;transition:background .16s ease,border-color .16s ease;}
-    .tm-ctrl:hover{background:rgba(244,239,218,.18);}
-    .tm-ctrl.primary{background:var(--terracotta);border-color:var(--terracotta);}
-    .tm-ctrl.primary:hover{opacity:.92;}
+    .tm-stage-center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;flex:1;min-height:0;padding:10px 0;}
+
+    /* Concentric Minimalist Clock Dial */
+    .tm-dial-rings{position:relative;width:clamp(140px,24vw,190px);height:clamp(140px,24vw,190px);display:flex;align-items:center;justify-content:center;margin-bottom:clamp(18px,3.5vh,30px);}
+    .tm-ring{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.08);pointer-events:none;}
+    .tm-ring.r1{inset:0;background:radial-gradient(circle,rgba(255,255,255,.03) 0%,transparent 72%);}
+    .tm-ring.r2{inset:14%;}
+    .tm-ring.r3{inset:27%;background:rgba(255,255,255,.035);}
+    .tm-stage.running .tm-ring.r1{animation:dialBreath 4s ease-in-out infinite;}
+    @keyframes dialBreath{0%,100%{transform:scale(1);opacity:.7;}50%{transform:scale(1.04);opacity:1;}}
+
+    .tm-clock-svg{position:relative;z-index:2;width:50%;height:50%;color:#fff;}
+    .tm-digits{font-family:var(--font-display);font-size:clamp(2.7rem,10vw,4.8rem);font-weight:700;line-height:1.05;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;color:#fff;margin:0 0 10px;}
+    .tm-stage-sub{font-size:clamp(.86rem,1.8vw,.98rem);color:rgba(255,255,255,.65);max-width:34ch;line-height:1.5;margin:0;}
+    .tm-stage-goal{font-size:.82rem;color:rgba(255,255,255,.45);margin-top:6px;min-height:1.2em;}
+    .tm-laps{margin-top:12px;max-height:76px;overflow-y:auto;width:min(300px,82vw);font-size:.78rem;color:rgba(255,255,255,.65);scrollbar-width:none;}
+    .tm-laps::-webkit-scrollbar{display:none;}
+    .tm-lap-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.1);}
+
+    .tm-stage-foot{width:min(340px,100%);margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px;flex-shrink:0;}
+    .tm-sub-actions{display:flex;align-items:center;justify-content:center;gap:22px;}
+    .tm-text-btn{background:transparent;border:none;color:rgba(255,255,255,.52);font-family:var(--font-body);font-size:.85rem;font-weight:500;cursor:pointer;padding:4px 8px;transition:color .15s ease;}
+    .tm-text-btn:hover{color:#fff;}
   </style>
 </head>
 <body>
@@ -875,105 +896,105 @@
   <span>Odak Sayacı</span>
 </button>
 
-<!-- Modern Sayaç Ayar Penceresi -->
+<!-- Modern Tek Ekran Sayaç Ayar Penceresi (Drum Picker) -->
 <div class="tm-overlay" id="timerModal" role="dialog" aria-modal="true" aria-labelledby="tmModalTitle">
   <div class="tm-card">
-    <div class="tm-dial-band">
-      <div class="tm-head">
-        <span class="tm-head-label" id="tmModalTitle">NOVA · ODAK VE DENEME SAYACI</span>
-        <button type="button" class="tm-x" id="closeTimerModal" aria-label="Pencereyi kapat">×</button>
-      </div>
+    <div class="tm-topbar">
+      <button type="button" class="tm-icon-btn" id="closeTimerModal" aria-label="Geri dön ve kapat">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+      <span class="tm-top-title" id="tmModalTitle">KURULUM</span>
+      <span aria-hidden="true"></span>
+    </div>
 
-      <div class="tm-modes" role="tablist" aria-label="Sayaç modu">
-        <button type="button" class="tm-mode-btn active" id="modeCountdown" data-mode="countdown">Geri Sayım</button>
-        <button type="button" class="tm-mode-btn" id="modeStopwatch" data-mode="stopwatch">Kronometre (İleri)</button>
-      </div>
+    <div class="tm-modes" role="tablist" aria-label="Sayaç modu">
+      <button type="button" class="tm-mode-btn active" id="modeCountdown" data-mode="countdown">Geri Sayım</button>
+      <button type="button" class="tm-mode-btn" id="modeStopwatch" data-mode="stopwatch">Kronometre</button>
+    </div>
 
-      <div class="tm-preview-clock">
-        <div class="tm-preview-digits" id="tmPreviewDigits">25:00</div>
-        <div class="tm-finish-eta" id="tmFinishEta">Şimdi başlarsan bitiş: <strong>—</strong></div>
-      </div>
-
+    <div class="tm-picker-wrap">
       <div id="countdownSettings">
-        <div class="tm-slider-wrap">
-          <input type="range" class="tm-slider" id="tmSlider" min="5" max="180" step="5" value="25" aria-label="Dakika kaydırıcısı" />
+        <div class="tm-wheel-headers">
+          <span>SAAT</span>
+          <span>DAKİKA</span>
+          <span>SANİYE</span>
         </div>
+        <div class="tm-wheels">
+          <div class="tm-wheel" id="wheelHours" aria-label="Saat seçimi"></div>
+          <div class="tm-wheel" id="wheelMins" aria-label="Dakika seçimi"></div>
+          <div class="tm-wheel" id="wheelSecs" aria-label="Saniye seçimi"></div>
+        </div>
+      </div>
 
-        <div class="tm-steppers">
-          <div class="tm-step">
-            <label for="tmHours">Saat</label>
-            <div class="tm-step-ctrl">
-              <button type="button" class="tm-step-btn" data-step="h" data-delta="-1">−</button>
-              <input type="number" id="tmHours" min="0" max="9" value="0" />
-              <button type="button" class="tm-step-btn" data-step="h" data-delta="1">+</button>
-            </div>
-          </div>
-          <div class="tm-step">
-            <label for="tmMins">Dakika</label>
-            <div class="tm-step-ctrl">
-              <button type="button" class="tm-step-btn" data-step="m" data-delta="-1">−</button>
-              <input type="number" id="tmMins" min="0" max="59" value="25" />
-              <button type="button" class="tm-step-btn" data-step="m" data-delta="1">+</button>
-            </div>
-          </div>
-          <div class="tm-step">
-            <label for="tmSecs">Saniye</label>
-            <div class="tm-step-ctrl">
-              <button type="button" class="tm-step-btn" data-step="s" data-delta="-5">−</button>
-              <input type="number" id="tmSecs" min="0" max="59" value="0" />
-              <button type="button" class="tm-step-btn" data-step="s" data-delta="5">+</button>
-            </div>
-          </div>
-        </div>
+      <div class="tm-sw-info" id="stopwatchInfo">
+        <strong>00:00</strong>
+        <span>Kendi hızında serbest süre tut ve bölüm kaydet.</span>
       </div>
     </div>
 
-    <div class="tm-body">
-      <div class="tm-presets" id="tmPresets">
-        <button type="button" class="tm-pre" data-min="10">Mola 10'</button>
-        <button type="button" class="tm-pre active" data-min="25">Test 25'</button>
-        <button type="button" class="tm-pre" data-min="50">Blok 50'</button>
-        <button type="button" class="tm-pre" data-min="75">LGS 75'</button>
-        <button type="button" class="tm-pre" data-min="130">KPSS 130'</button>
-        <button type="button" class="tm-pre" data-min="165">TYT 165'</button>
-        <button type="button" class="tm-pre" data-min="180">AYT 180'</button>
-      </div>
-
-      <input type="text" class="tm-goal" id="tmGoalInput" maxlength="70" placeholder="Hedef notun (ör. Matematik 30 soru veya TYT Deneme)" />
-
-      <div class="tm-opts">
-        <button type="button" class="tm-sound-toggle" id="tmSoundToggle" aria-pressed="false">Bitiş Sesi: Sessiz (Salon Modu)</button>
-        <span>Başlayınca ekran açık tutulur</span>
-      </div>
-
-      <button type="button" class="btn btn-solid" id="startTimerBtn" style="width:100%;justify-content:center;">Tam Ekranda Başlat →</button>
+    <div class="tm-presets" id="tmPresets">
+      <button type="button" class="tm-pre" data-min="10">Mola 10'</button>
+      <button type="button" class="tm-pre active" data-min="25">Test 25'</button>
+      <button type="button" class="tm-pre" data-min="50">Blok 50'</button>
+      <button type="button" class="tm-pre" data-min="75">LGS 75'</button>
+      <button type="button" class="tm-pre" data-min="130">KPSS 130'</button>
+      <button type="button" class="tm-pre" data-min="165">TYT 165'</button>
+      <button type="button" class="tm-pre" data-min="180">AYT 180'</button>
     </div>
+
+    <div class="tm-meta-row">
+      <input type="text" class="tm-goal" id="tmGoalInput" maxlength="70" placeholder="Hedef notun (ör. Matematik 30 soru)" />
+      <button type="button" class="tm-alarm-btn" id="tmSoundToggle" aria-pressed="false">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span id="tmSoundLabel">Alarm: Sessiz</span>
+      </button>
+    </div>
+
+    <button type="button" class="tm-outline-btn" id="startTimerBtn">BAŞLAT</button>
   </div>
 </div>
 
-<!-- Tam Ekran Odaklama Sahnesi -->
+<!-- Tam Ekran Odaklama Sahnesi (Referans Tasarım) -->
 <div class="tm-stage" id="timerStage" role="dialog" aria-modal="true" aria-label="Tam ekran odak sayacı">
-  <div class="tm-stage-top">
-    <span class="tm-stage-brand">NOVA · ODAK SAYACI</span>
-    <div style="display:flex;align-items:center;gap:12px;">
-      <span class="tm-wake" id="tmWakeBadge"><span id="tmWakeText">Ekran açık tutuluyor</span></span>
-      <button type="button" class="lb-close" id="closeTimerStage">Çıkış ×</button>
-    </div>
+  <div class="tm-topbar">
+    <button type="button" class="tm-icon-btn" id="tmEditBtn" aria-label="Kuruluma dön">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    </button>
+    <span class="tm-top-title">ODAK SAYACI</span>
+    <button type="button" class="tm-icon-btn" id="closeTimerStage" aria-label="Sayacı kapat">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
   </div>
 
   <div class="tm-stage-center">
+    <div class="tm-dial-rings" aria-hidden="true">
+      <div class="tm-ring r1"></div>
+      <div class="tm-ring r2"></div>
+      <div class="tm-ring r3"></div>
+      <svg class="tm-clock-svg" viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="6"/>
+        <circle cx="50" cy="17" r="2.2" fill="currentColor"/>
+        <circle cx="83" cy="50" r="2.2" fill="currentColor"/>
+        <circle cx="50" cy="83" r="2.2" fill="currentColor"/>
+        <circle cx="17" cy="50" r="2.2" fill="currentColor"/>
+        <line x1="50" y1="50" x2="50" y2="27" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" id="tmHandMin"/>
+        <line x1="50" y1="50" x2="68" y2="50" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" id="tmHandSec"/>
+        <circle cx="50" cy="50" r="4" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <div class="tm-digits" id="tmDigits">00:25:00</div>
+    <p class="tm-stage-sub" id="tmWhisper">Hedefine ulaşmak için sakin bir başlangıç.</p>
     <div class="tm-stage-goal" id="tmStageGoal"></div>
-    <div class="tm-digits" id="tmDigits">25:00</div>
-    <div class="tm-prog-track" id="tmProgTrack"><div class="tm-prog-bar" id="tmProgBar"></div></div>
-    <p class="tm-whisper" id="tmWhisper">Sakin bir nefes, tek bir hedef. Kendi hızında ilerle.</p>
     <div class="tm-laps" id="tmLaps"></div>
   </div>
 
-  <div class="tm-stage-controls">
-    <button type="button" class="tm-ctrl primary" id="tmPauseBtn">Duraklat</button>
-    <button type="button" class="tm-ctrl" id="tmLapBtn" style="display:none;">Bölüm Kaydet</button>
-    <button type="button" class="tm-ctrl" id="tmResetBtn">Sıfırla</button>
-    <button type="button" class="tm-ctrl" id="tmEditBtn">Süreyi Değiştir</button>
+  <div class="tm-stage-foot">
+    <button type="button" class="tm-outline-btn" id="tmPauseBtn">DURAKLAT</button>
+    <div class="tm-sub-actions">
+      <button type="button" class="tm-text-btn" id="tmLapBtn" style="display:none;">Bölüm Kaydet</button>
+      <button type="button" class="tm-text-btn" id="tmResetBtn">Sıfırla</button>
+    </div>
   </div>
 </div>
 
@@ -1169,7 +1190,7 @@
     });
   })();
 
-  // Fullscreen Calm Focus & Exam Timer + Screen Wake Lock API
+  // Fullscreen Monochrome Drum-Picker Focus Timer + Screen Wake Lock API
   (function(){
     var modal = document.getElementById('timerModal');
     var stage = document.getElementById('timerStage');
@@ -1184,60 +1205,86 @@
     var editBtn = document.getElementById('tmEditBtn');
     var lapBtn = document.getElementById('tmLapBtn');
 
-    var hIn = document.getElementById('tmHours');
-    var mIn = document.getElementById('tmMins');
-    var sIn = document.getElementById('tmSecs');
-    var slider = document.getElementById('tmSlider');
-    var previewDigits = document.getElementById('tmPreviewDigits');
-    var finishEta = document.getElementById('tmFinishEta');
+    var wH = document.getElementById('wheelHours');
+    var wM = document.getElementById('wheelMins');
+    var wS = document.getElementById('wheelSecs');
+    var swInfo = document.getElementById('stopwatchInfo');
     var goalIn = document.getElementById('tmGoalInput');
     var soundToggle = document.getElementById('tmSoundToggle');
+    var soundLabel = document.getElementById('tmSoundLabel');
     var cdSettings = document.getElementById('countdownSettings');
     var presetsWrap = document.getElementById('tmPresets');
-    var soundEnabled = false;
 
     var digitsEl = document.getElementById('tmDigits');
     var goalEl = document.getElementById('tmStageGoal');
-    var progTrack = document.getElementById('tmProgTrack');
-    var progBar = document.getElementById('tmProgBar');
     var whisperEl = document.getElementById('tmWhisper');
-    var wakeText = document.getElementById('tmWakeText');
     var lapsEl = document.getElementById('tmLaps');
+    var handMin = document.getElementById('tmHandMin');
+    var handSec = document.getElementById('tmHandSec');
 
-    var mode = 'countdown'; // 'countdown' | 'stopwatch'
+    var selH = 0, selM = 25, selS = 0;
+    var soundEnabled = false;
+    var mode = 'countdown';
     var totalSec = 25 * 60;
     var currentSec = 25 * 60;
     var running = false;
     var tickId = null;
     var wakeLock = null;
     var lapCount = 0;
-
-    var calmNotes = [
-      'Sakin bir nefes, tek bir hedef. Kendi hızında ilerle.',
-      'Başarı yarışmak değil, kendi planına sadık kalmaktır.',
-      'Her odaklanmış dakika, hedefine atılmış sessiz bir adımdır.',
-      'Dinlenmek de emeğin bir parçasıdır; zihnini tazele.'
-    ];
+    var ITEM_H = 42;
 
     function pad(n){ return (n < 10 ? '0' : '') + n; }
-    function fmtTime(sec){
+    function fmtFull(sec){
       var s = Math.max(0, Math.floor(sec));
       var hrs = Math.floor(s / 3600);
       var mins = Math.floor((s % 3600) / 60);
       var rem = s % 60;
-      return hrs > 0 ? (pad(hrs) + ':' + pad(mins) + ':' + pad(rem)) : (pad(mins) + ':' + pad(rem));
+      return pad(hrs) + ':' + pad(mins) + ':' + pad(rem);
     }
+
+    function buildWheel(el, max, initial, onPick){
+      el.innerHTML = '';
+      for(var i = 0; i <= max; i++){
+        var d = document.createElement('div');
+        d.className = 'tm-wheel-item' + (i === initial ? ' active' : '');
+        d.textContent = pad(i);
+        d.setAttribute('data-v', String(i));
+        (function(val){
+          d.addEventListener('click', function(){
+            el.scrollTo({ top: val * ITEM_H, behavior: 'smooth' });
+            onPick(val);
+          });
+        })(i);
+        el.appendChild(d);
+      }
+      var scrollT = null;
+      el.addEventListener('scroll', function(){
+        clearTimeout(scrollT);
+        scrollT = setTimeout(function(){
+          var idx = Math.max(0, Math.min(max, Math.round(el.scrollTop / ITEM_H)));
+          onPick(idx);
+          el.querySelectorAll('.tm-wheel-item').forEach(function(item, k){
+            item.classList.toggle('active', k === idx);
+          });
+        }, 55);
+      }, { passive: true });
+    }
+
+    function setWheelVal(el, val, instant){
+      if(!el) return;
+      el.scrollTo({ top: val * ITEM_H, behavior: instant ? 'auto' : 'smooth' });
+      el.querySelectorAll('.tm-wheel-item').forEach(function(item, k){
+        item.classList.toggle('active', k === val);
+      });
+    }
+
+    buildWheel(wH, 9, selH, function(v){ selH = v; });
+    buildWheel(wM, 59, selM, function(v){ selM = v; });
+    buildWheel(wS, 59, selS, function(v){ selS = v; });
 
     async function requestWake(){
       if('wakeLock' in navigator){
-        try{
-          wakeLock = await navigator.wakeLock.request('screen');
-          if(wakeText) wakeText.textContent = 'Ekran açık tutuluyor';
-        } catch(e){
-          if(wakeText) wakeText.textContent = 'Odak modu aktif';
-        }
-      } else if(wakeText){
-        wakeText.textContent = 'Odak modu aktif';
+        try{ wakeLock = await navigator.wakeLock.request('screen'); } catch(e){}
       }
     }
 
@@ -1275,34 +1322,15 @@
       } catch(e){}
     }
 
-    function updatePreview(){
-      if(mode === 'stopwatch'){
-        previewDigits.textContent = '00:00';
-        finishEta.innerHTML = 'Serbest kronometre · <strong>Bölüm kaydı destekli</strong>';
-        return;
-      }
-      var hrs = Math.max(0, Math.min(9, Number(hIn.value || 0)));
-      var mins = Math.max(0, Math.min(59, Number(mIn.value || 0)));
-      var secs = Math.max(0, Math.min(59, Number(sIn.value || 0)));
-      var tot = hrs * 3600 + mins * 60 + secs;
-      previewDigits.textContent = fmtTime(tot);
-      if(slider){
-        var totMin = Math.round(tot / 60);
-        if(totMin >= 5 && totMin <= 180) slider.value = totMin;
-      }
-      if(tot > 0){
-        var end = new Date(Date.now() + tot * 1000);
-        finishEta.innerHTML = 'Şimdi başlarsan bitiş: <strong>' + pad(end.getHours()) + ':' + pad(end.getMinutes()) + '</strong>';
-      } else {
-        finishEta.textContent = 'Bir süre seç veya kaydırıcıyı hareket ettir';
-      }
-    }
-
     function openSetup(e){
       if(e) e.preventDefault();
-      updatePreview();
       modal.classList.add('open');
       document.body.style.overflow = 'hidden';
+      requestAnimationFrame(function(){
+        setWheelVal(wH, selH, true);
+        setWheelVal(wM, selM, true);
+        setWheelVal(wS, selS, true);
+      });
     }
 
     function closeSetup(){
@@ -1316,47 +1344,19 @@
         b.classList.toggle('active', b.getAttribute('data-mode') === m);
       });
       cdSettings.style.display = m === 'countdown' ? 'block' : 'none';
+      if(swInfo) swInfo.style.display = m === 'stopwatch' ? 'flex' : 'none';
       if(presetsWrap) presetsWrap.style.display = m === 'countdown' ? 'flex' : 'none';
-      updatePreview();
     }
 
     document.getElementById('modeCountdown').addEventListener('click', function(){ setMode('countdown'); });
     document.getElementById('modeStopwatch').addEventListener('click', function(){ setMode('stopwatch'); });
-
-    if(slider){
-      slider.addEventListener('input', function(){
-        var mins = Number(slider.value || 25);
-        hIn.value = Math.floor(mins / 60);
-        mIn.value = mins % 60;
-        sIn.value = 0;
-        document.querySelectorAll('#tmPresets .tm-pre').forEach(function(b){
-          b.classList.toggle('active', Number(b.getAttribute('data-min')) === mins);
-        });
-        updatePreview();
-      });
-    }
-
-    [hIn, mIn, sIn].forEach(function(inp){
-      inp.addEventListener('input', updatePreview);
-    });
-
-    document.querySelectorAll('.tm-step-btn').forEach(function(btn){
-      btn.addEventListener('click', function(){
-        var key = btn.getAttribute('data-step');
-        var delta = Number(btn.getAttribute('data-delta') || 0);
-        if(key === 'h') hIn.value = Math.max(0, Math.min(9, Number(hIn.value || 0) + delta));
-        if(key === 'm') mIn.value = Math.max(0, Math.min(59, Number(mIn.value || 0) + delta));
-        if(key === 's') sIn.value = Math.max(0, Math.min(59, Number(sIn.value || 0) + delta));
-        updatePreview();
-      });
-    });
 
     if(soundToggle){
       soundToggle.addEventListener('click', function(){
         soundEnabled = !soundEnabled;
         soundToggle.classList.toggle('on', soundEnabled);
         soundToggle.setAttribute('aria-pressed', String(soundEnabled));
-        soundToggle.textContent = soundEnabled ? 'Bitiş Sesi: Yumuşak Zil Açık' : 'Bitiş Sesi: Sessiz (Salon Modu)';
+        if(soundLabel) soundLabel.textContent = soundEnabled ? 'Alarm: Yumuşak Zil Açık' : 'Alarm: Sessiz';
       });
     }
 
@@ -1365,28 +1365,48 @@
         document.querySelectorAll('#tmPresets .tm-pre').forEach(function(b){ b.classList.remove('active'); });
         btn.classList.add('active');
         var mins = Number(btn.getAttribute('data-min') || 25);
-        hIn.value = Math.floor(mins / 60);
-        mIn.value = mins % 60;
-        sIn.value = 0;
-        updatePreview();
+        selH = Math.floor(mins / 60);
+        selM = mins % 60;
+        selS = 0;
+        setWheelVal(wH, selH, false);
+        setWheelVal(wM, selM, false);
+        setWheelVal(wS, selS, false);
       });
     });
 
     function renderStage(){
-      digitsEl.textContent = fmtTime(currentSec);
-      if(mode === 'countdown' && totalSec > 0){
-        progTrack.style.display = 'block';
-        var pct = Math.min(100, Math.max(0, ((totalSec - currentSec) / totalSec) * 100));
-        progBar.style.width = pct + '%';
+      digitsEl.textContent = fmtFull(currentSec);
+      if(handSec){
+        var secAngle = (currentSec % 60) * 6;
+        handSec.setAttribute('transform', 'rotate(' + secAngle + ' 50 50)');
+      }
+      if(handMin){
+        var minAngle = ((currentSec / 60) % 60) * 6;
+        handMin.setAttribute('transform', 'rotate(' + minAngle + ' 50 50)');
+      }
+      if(mode === 'countdown'){
+        if(currentSec > 0){
+          var h = Math.floor(currentSec / 3600);
+          var m = Math.floor((currentSec % 3600) / 60);
+          var s = currentSec % 60;
+          var parts = [];
+          if(h > 0) parts.push(h + ' saat');
+          if(m > 0) parts.push(m + ' dakika');
+          if(h === 0 && s > 0) parts.push(s + ' saniye');
+          whisperEl.textContent = 'Hedefine ' + (parts.join(' ') || '0 saniye') + ' kaldı.';
+        } else {
+          whisperEl.textContent = 'Süre tamamlandı. Emeğine sağlık — kısa bir nefes alabilirsin.';
+        }
       } else {
-        progTrack.style.display = 'none';
+        whisperEl.textContent = 'Kendi hızında, kendi hedefine ilerliyorsun.';
       }
     }
 
     function startTick(){
       clearInterval(tickId);
       running = true;
-      pauseBtn.textContent = 'Duraklat';
+      stage.classList.add('running');
+      pauseBtn.textContent = 'DURAKLAT';
       requestWake();
       tickId = setInterval(function(){
         if(mode === 'countdown'){
@@ -1397,8 +1417,8 @@
           if(currentSec === 0){
             clearInterval(tickId);
             running = false;
-            pauseBtn.textContent = 'Tekrar Başlat';
-            whisperEl.textContent = 'Süre tamamlandı. Emeğine sağlık — kısa bir nefes alabilirsin.';
+            stage.classList.remove('running');
+            pauseBtn.textContent = 'TEKRAR BAŞLAT';
             playGentleChime();
           }
         } else {
@@ -1410,23 +1430,19 @@
 
     function enterFullscreenStage(){
       if(mode === 'countdown'){
-        var hrs = Math.max(0, Number(hIn.value || 0));
-        var mins = Math.max(0, Number(mIn.value || 0));
-        var secs = Math.max(0, Number(sIn.value || 0));
-        totalSec = hrs * 3600 + mins * 60 + secs;
+        totalSec = selH * 3600 + selM * 60 + selS;
         if(totalSec <= 0) totalSec = 25 * 60;
         currentSec = totalSec;
         lapBtn.style.display = 'none';
       } else {
         totalSec = 0;
         currentSec = 0;
-        lapBtn.style.display = 'inline-flex';
+        lapBtn.style.display = 'inline-block';
       }
 
       lapCount = 0;
       lapsEl.innerHTML = '';
-      goalEl.textContent = goalIn.value.trim() || (mode === 'countdown' ? 'Odaklanma Oturumu' : 'Serbest Kronometre');
-      whisperEl.textContent = calmNotes[Math.floor(Math.random() * calmNotes.length)];
+      goalEl.textContent = goalIn.value.trim();
 
       modal.classList.remove('open');
       stage.classList.add('open');
@@ -1442,6 +1458,7 @@
     function exitStage(){
       clearInterval(tickId);
       running = false;
+      stage.classList.remove('running');
       releaseWake();
       stage.classList.remove('open');
       document.body.style.overflow = '';
@@ -1462,8 +1479,9 @@
       if(running){
         clearInterval(tickId);
         running = false;
+        stage.classList.remove('running');
         releaseWake();
-        pauseBtn.textContent = 'Devam Et';
+        pauseBtn.textContent = 'DEVAM ET';
       } else {
         if(mode === 'countdown' && currentSec === 0) currentSec = totalSec;
         startTick();
@@ -1473,11 +1491,12 @@
     resetBtn.addEventListener('click', function(){
       clearInterval(tickId);
       running = false;
+      stage.classList.remove('running');
       releaseWake();
       currentSec = mode === 'countdown' ? totalSec : 0;
       lapCount = 0;
       lapsEl.innerHTML = '';
-      pauseBtn.textContent = 'Başlat';
+      pauseBtn.textContent = 'BAŞLAT';
       renderStage();
     });
 
@@ -1490,7 +1509,7 @@
       lapCount++;
       var row = document.createElement('div');
       row.className = 'tm-lap-row';
-      row.innerHTML = '<span>Bölüm ' + lapCount + '</span><strong>' + fmtTime(currentSec) + '</strong>';
+      row.innerHTML = '<span>Bölüm ' + lapCount + '</span><strong>' + fmtFull(currentSec) + '</strong>';
       lapsEl.insertBefore(row, lapsEl.firstChild);
     });
 
